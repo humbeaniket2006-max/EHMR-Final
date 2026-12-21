@@ -8,10 +8,9 @@ const UserSchema = new mongoose.Schema({
   role:     { type: String, enum: ['doctor','nurse','caregiver','admin','resident','family'], default: 'caregiver' },
 }, { timestamps: true });
 
-UserSchema.pre('save', async function(next) {
-  if (!this.isModified('password')) return next();
+UserSchema.pre('save', async function() {
+  if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 12);
-  next();
 });
 
 UserSchema.methods.comparePassword = function(plain) {
